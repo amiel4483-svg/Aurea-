@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Áurea</string>
+    <string name="nav_library">Biblioteca</string>
+    <string name="nav_audio">Audio</string>
+    <string name="nav_annotations">Notas</string>
+    <string name="nav_converter">Conversor</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="continue_reading">Continuar leyendo</string>
+    <string name="import_book">Importar libro</string>
+    <string name="search_placeholder">Buscar título, autor o formato…</string>
+    <string name="all_folders">Todas</string>
+    <string name="privacy_badge">100% offline · Sin cuentas · Sin anuncios · Sin rastreo</string>
+    <string name="empty_library_title">Tu biblioteca está vacía</string>
+    <string name="empty_library_subtitle">Importa libros EPUB, PDF, MOBI, FB2, DOCX, TXT, CBZ o audiolibros MP3/M4B desde tu teléfono.</string>
+    <string name="cover_description">Portada de libro</string>
+    <string name="hero_library_description">Rincón de lectura oscuro con luz cálida dorada</string>
+    <string name="back">Volver</string>
+</resources>

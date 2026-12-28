@@ -1,0 +1,6 @@
+{
+  "name": "Áurea",
+  "description": "Lector de libros y audiolibros offline para plegables con modo OLED puro, lectura en dos columnas con lomo en el pliegue, TTS, notas y conversión a EPUB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
