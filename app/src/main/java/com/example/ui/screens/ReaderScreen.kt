@@ -541,6 +541,25 @@ fun ReaderScreen(
                                     }
                                     .drawWithContent {
                                         drawContent()
+                                        // Pliegue de hoja real siguiendo el dedo
+                                        val dragFracDraw = (dragOffsetPx / size.width).coerceIn(-1f, 1f)
+                                        if (kotlin.math.abs(dragFracDraw) > 0.01f) {
+                                            val foldX = if (dragFracDraw < 0f) size.width * (1f + dragFracDraw) else size.width * dragFracDraw
+                                            val foldWidth = size.width * 0.22f * kotlin.math.abs(dragFracDraw).coerceAtLeast(0.25f)
+                                            drawRect(
+                                                brush = Brush.horizontalGradient(
+                                                    colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.28f), Color.White.copy(alpha = 0.55f), Color.Black.copy(alpha = 0.18f), Color.Transparent),
+                                                    startX = foldX - foldWidth,
+                                                    endX = foldX + foldWidth
+                                                )
+                                            )
+                                            // reverso de la hoja
+                                            drawRect(
+                                                color = palette.pageSurface.copy(alpha = 0.92f),
+                                                topLeft = androidx.compose.ui.geometry.Offset(if (dragFracDraw < 0f) foldX else 0f, 0f),
+                                                size = androidx.compose.ui.geometry.Size(if (dragFracDraw < 0f) size.width - foldX else foldX, size.height)
+                                            )
+                                        }
                                         // Soft sweeping paper fold shadow during turn
                                         if (shadowAlpha > 0.005f) {
                                             drawRect(
