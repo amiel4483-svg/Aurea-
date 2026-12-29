@@ -2,6 +2,13 @@
 
 Lector de libros y audiolibros para Android con apariencia de tinta electrónica y libro real, optimizado para celulares plegables como el Huawei Mate X6.
 
+## Capturas
+
+![Biblioteca de Áurea](app/src/main/res/drawable/img_hero_library.jpg)
+![Portada Don Quijote](app/src/main/res/drawable/img_cover_quijote.jpg)
+![Portada Cosmos](app/src/main/res/drawable/img_cover_cosmos.jpg)
+![Icono Áurea](app/src/main/res/drawable/img_app_icon_foreground.png)
+
 ## Características
 - EPUB, PDF, MOBI, FB2, DOCX, TXT, CBZ/CBR y audiolibros MP3/M4B
 - Conversor a EPUB y OCR para PDFs escaneados
