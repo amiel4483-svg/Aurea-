@@ -555,7 +555,7 @@ fun ReaderScreen(
                                     .graphicsLayer {
                                         val dragFrac = (dragOffsetPx / 900f).coerceIn(-1f, 1f)
                                         rotationY = tiltAngle + dragFrac * 24f
-                                        scaleX = 1f - kotlin.math.abs(dragFrac) * 0.82f
+                                        scaleX = 1f - kotlin.math.abs(dragFrac) * 0.92f
                                         translationX = dragOffsetPx * 0.18f
                                         shadowElevation = kotlin.math.abs(dragFrac) * 24f
                                         cameraDistance = 14f * density
@@ -571,7 +571,7 @@ fun ReaderScreen(
                                         val dragFracDraw = (dragOffsetPx / size.width).coerceIn(-1f, 1f)
                                         if (kotlin.math.abs(dragFracDraw) > 0.01f) {
                                             val foldX = if (dragFracDraw < 0f) size.width * (1f + dragFracDraw) else size.width * dragFracDraw
-                                            val foldWidth = size.width * 0.22f * kotlin.math.abs(dragFracDraw).coerceAtLeast(0.25f)
+                                            val foldWidth = size.width * 0.34f * kotlin.math.abs(dragFracDraw).coerceAtLeast(0.35f)
                                             drawRect(
                                                 brush = Brush.horizontalGradient(
                                                     colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.28f), Color.White.copy(alpha = 0.55f), Color.Black.copy(alpha = 0.18f), Color.Transparent),
