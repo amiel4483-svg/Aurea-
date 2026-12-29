@@ -559,7 +559,7 @@ private fun AureaRootApp(
                         }
                     }
 
-                    if (useNavRail && audioState.activeBook != null && activeTab != MainTab.AUDIO && !showOpdsScreen && !showStatsScreen) {
+                    if (useNavRail && audioState.activeBook != null && audioState.isPlaying && activeTab != MainTab.AUDIO && !showOpdsScreen && !showStatsScreen) {
                         MiniAudioPlayerBar(
                             book = audioState.activeBook!!,
                             isPlaying = audioState.isPlaying,
