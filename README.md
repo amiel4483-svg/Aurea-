@@ -5,8 +5,6 @@ Lector de libros y audiolibros para Android con apariencia de tinta electrónica
 ## Capturas
 
 ![Biblioteca de Áurea](app/src/main/res/drawable/img_hero_library.jpg)
-![Portada Don Quijote](app/src/main/res/drawable/img_cover_quijote.jpg)
-![Portada Cosmos](app/src/main/res/drawable/img_cover_cosmos.jpg)
 ![Icono Áurea](app/src/main/res/drawable/img_app_icon_foreground.png)
 
 ## Características
