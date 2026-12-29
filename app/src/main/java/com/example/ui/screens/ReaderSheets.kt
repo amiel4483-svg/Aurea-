@@ -341,6 +341,20 @@ fun TypographySheet(
 
                 // Font Size / Line Height / Margins / Justified
                 item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        listOf(14f to "Pequeña", 17f to "Normal", 20f to "Grande", 24f to "Muy grande", 28f to "Enorme").forEach { (size, label) ->
+                            FilterChip(
+                                selected = prefs.fontSizeSp.toInt() == size.toInt(),
+                                onClick = { onUpdateFontSize(size) },
+                                label = { Text(label, fontSize = 12.sp) }
+                            )
+                        }
+                    }
+                }
+                item {
                     LabeledGoldSlider(
                         label = "Tamaño de letra",
                         valueText = "${prefs.fontSizeSp.toInt()} pt",

@@ -161,9 +161,9 @@ fun PdfBookViewer(
                         Image(
                             bitmap = bmp.asImageBitmap(),
                             contentDescription = "Página PDF ${currentPage + 1}",
-                            contentScale = ContentScale.Fit,
+                            contentScale = ContentScale.Crop,
                             colorFilter = if (palette.isDark && invertInDark) invertMatrix else null,
-                            modifier = Modifier.fillMaxSize().padding(horizontal = 4.dp, vertical = 12.dp)
+                            modifier = Modifier.fillMaxSize()
                         )
                     } ?: CircularProgressIndicator(color = palette.accent, strokeWidth = 2.dp)
                 }
@@ -183,7 +183,7 @@ fun PdfBookViewer(
                                 contentDescription = "Página PDF ${currentPage + 2}",
                                 contentScale = ContentScale.Fit,
                                 colorFilter = if (palette.isDark && invertInDark) invertMatrix else null,
-                                modifier = Modifier.fillMaxSize().padding(horizontal = 4.dp, vertical = 12.dp)
+                                modifier = Modifier.fillMaxSize()
                             )
                         }
                     }

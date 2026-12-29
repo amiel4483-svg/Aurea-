@@ -202,6 +202,7 @@ fun ReaderScreen(
     var pageTurnCounter by remember { mutableIntStateOf(0) }
     val einkFlashAlpha = remember { Animatable(0f) }
     val pageCurlProgress = remember { Animatable(1f) }
+    var dragOffsetPx by remember { mutableFloatStateOf(0f) }
 
     var showChrome by remember { mutableStateOf(true) }
     var showTypographySheet by remember { mutableStateOf(false) }
@@ -421,15 +422,29 @@ fun ReaderScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .graphicsLayer {
+                    val frac = (dragOffsetPx / 900f).coerceIn(-1f, 1f)
+                    rotationY = frac * 38f
+                    translationX = dragOffsetPx * 0.35f
+                    cameraDistance = 12f * density
+                    transformOrigin = TransformOrigin(if (frac < 0f) 0f else 1f, 0.5f)
+                    shadowElevation = kotlin.math.abs(frac) * 28f
+                }
                 .pointerInput(globalPrefs.tapZonePreset) {
                     var totalDrag = 0f
                     detectHorizontalDragGestures(
-                        onDragStart = { totalDrag = 0f },
-                        onHorizontalDrag = { _, dragAmount -> totalDrag += dragAmount },
+                        onDragStart = { totalDrag = 0f; dragOffsetPx = 0f },
+                        onHorizontalDrag = { change, dragAmount ->
+                            change.consume()
+                            totalDrag += dragAmount
+                            dragOffsetPx = totalDrag
+                        },
                         onDragEnd = {
-                            if (totalDrag < -75f) navigateBy(1)
-                            else if (totalDrag > 75f) navigateBy(-1)
-                        }
+                            if (totalDrag < -90f) navigateBy(1)
+                            else if (totalDrag > 90f) navigateBy(-1)
+                            dragOffsetPx = 0f
+                        },
+                        onDragCancel = { dragOffsetPx = 0f }
                     )
                 }
         ) {
