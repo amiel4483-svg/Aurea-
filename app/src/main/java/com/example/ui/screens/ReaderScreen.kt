@@ -934,6 +934,9 @@ fun ReaderScreen(
                                 horizontalArrangement = Arrangement.SpaceEvenly,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
+                                IconButton(onClick = { showChaptersSheet = true }) {
+                                    Icon(Icons.AutoMirrored.Rounded.List, contentDescription = "Contenidos y marcadores", tint = palette.ink)
+                                }
                                 IconButton(onClick = { showTypographySheet = true }, modifier = Modifier.testTag("reader_typography_button")) {
                                     Icon(Icons.Rounded.TextFields, contentDescription = "Tipografía y papel", tint = palette.ink)
                                 }
