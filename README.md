@@ -25,3 +25,7 @@ Lector de libros y audiolibros para Android con apariencia de tinta electrónica
 - Tamaños de letra numéricos 12–44, espaciado y expansión de palabras
 
 Áurea significa "dorada".
+
+## Mejoras en curso
+- Paso de página tipo libro real por ingeniería inversa de comportamiento, código propio y libre
+- Sin cuentas, sin tienda, sin DRM
