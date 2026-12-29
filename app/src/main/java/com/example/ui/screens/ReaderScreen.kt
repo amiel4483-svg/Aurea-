@@ -204,7 +204,7 @@ fun ReaderScreen(
     val pageCurlProgress = remember { Animatable(1f) }
     var dragOffsetPx by remember { mutableFloatStateOf(0f) }
 
-    var showChrome by remember { mutableStateOf(true) }
+    var showChrome by remember { mutableStateOf(false) }
     var showTypographySheet by remember { mutableStateOf(false) }
     var showChaptersSheet by remember { mutableStateOf(false) }
     var showTtsSheet by remember { mutableStateOf(false) }
@@ -422,14 +422,6 @@ fun ReaderScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .graphicsLayer {
-                    val frac = (dragOffsetPx / 900f).coerceIn(-1f, 1f)
-                    rotationY = frac * 38f
-                    translationX = dragOffsetPx * 0.35f
-                    cameraDistance = 12f * density
-                    transformOrigin = TransformOrigin(if (frac < 0f) 0f else 1f, 0.5f)
-                    shadowElevation = kotlin.math.abs(frac) * 28f
-                }
                 .pointerInput(globalPrefs.tapZonePreset) {
                     var totalDrag = 0f
                     detectHorizontalDragGestures(
@@ -498,8 +490,8 @@ fun ReaderScreen(
                             .navigationBarsPadding()
                             .verticalScroll(scrollState)
                             .padding(
-                                horizontal = if (isTwoColumn) 8.dp else 6.dp,
-                                vertical = 6.dp
+                                horizontal = 0.dp,
+                                vertical = 0.dp
                             )
                     ) {
                         // Real printed book sheet with subtle 3D page-turn curl animation
@@ -531,12 +523,15 @@ fun ReaderScreen(
                             Surface(
                                 shape = RoundedCornerShape(3.dp),
                                 color = palette.pageSurface,
-                                border = BorderStroke(0.8.dp, palette.pageBorder),
-                                shadowElevation = if (palette.isDark) 0.dp else 4.dp,
+                                border = null,
+                                shadowElevation = 0.dp,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .graphicsLayer {
-                                        rotationY = tiltAngle
+                                        val dragFrac = (dragOffsetPx / 900f).coerceIn(-1f, 1f)
+                                        rotationY = tiltAngle + dragFrac * 42f
+                                        translationX = dragOffsetPx * 0.45f
+                                        shadowElevation = kotlin.math.abs(dragFrac) * 24f
                                         cameraDistance = 14f * density
                                         transformOrigin = if (lastTurnDirection >= 0) {
                                             TransformOrigin(0f, 0.5f)
