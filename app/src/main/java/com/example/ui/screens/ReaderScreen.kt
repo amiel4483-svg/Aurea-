@@ -554,8 +554,9 @@ fun ReaderScreen(
                                     .fillMaxSize()
                                     .graphicsLayer {
                                         val dragFrac = (dragOffsetPx / 900f).coerceIn(-1f, 1f)
-                                        rotationY = tiltAngle + dragFrac * 42f
-                                        translationX = dragOffsetPx * 0.45f
+                                        rotationY = tiltAngle + dragFrac * 24f
+                                        scaleX = 1f - kotlin.math.abs(dragFrac) * 0.82f
+                                        translationX = dragOffsetPx * 0.18f
                                         shadowElevation = kotlin.math.abs(dragFrac) * 24f
                                         cameraDistance = 14f * density
                                         transformOrigin = if (lastTurnDirection >= 0) {
