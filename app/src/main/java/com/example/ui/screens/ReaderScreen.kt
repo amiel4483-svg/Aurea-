@@ -4,6 +4,10 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.view.WindowManager
+import android.os.BatteryManager
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -205,6 +209,23 @@ fun ReaderScreen(
     var dragOffsetPx by remember { mutableFloatStateOf(0f) }
 
     var showChrome by remember { mutableStateOf(false) }
+    var inkClock by remember { mutableStateOf("") }
+    var inkBattery by remember { mutableIntStateOf(-1) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            inkClock = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(java.util.Date())
+            val bm = context.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
+            inkBattery = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
+            delay(20000L)
+        }
+    }
+    DisposableEffect(activity) {
+        val window = activity?.window
+        val controller = window?.let { WindowCompat.getInsetsController(it, it.decorView) }
+        controller?.hide(WindowInsetsCompat.Type.statusBars())
+        controller?.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        onDispose { controller?.show(WindowInsetsCompat.Type.statusBars()) }
+    }
     var showTypographySheet by remember { mutableStateOf(false) }
     var showChaptersSheet by remember { mutableStateOf(false) }
     var showTtsSheet by remember { mutableStateOf(false) }
@@ -494,6 +515,10 @@ fun ReaderScreen(
                                 vertical = 0.dp
                             )
                     ) {
+                        Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text(inkClock, color = palette.mutedInk, fontSize = 12.sp, fontFamily = LoraFontFamily)
+                            Text(if (inkBattery >= 0) "$inkBattery%" else "", color = palette.mutedInk, fontSize = 12.sp, fontFamily = LoraFontFamily)
+                        }
                         // Real printed book sheet with subtle 3D page-turn curl animation
                         val spreadKey = currentPageIndex
                         AnimatedContent(
