@@ -554,8 +554,8 @@ fun ReaderScreen(
                                     .fillMaxSize()
                                     .graphicsLayer {
                                         val dragFrac = (dragOffsetPx / 900f).coerceIn(-1f, 1f)
-                                        rotationY = tiltAngle + dragFrac * 24f
-                                        scaleX = 1f - kotlin.math.abs(dragFrac) * 0.92f
+                                        rotationY = tiltAngle + dragFrac * 8f
+                                        scaleX = 1f
                                         translationX = dragOffsetPx * 0.18f
                                         shadowElevation = kotlin.math.abs(dragFrac) * 24f
                                         cameraDistance = 14f * density
@@ -581,7 +581,7 @@ fun ReaderScreen(
                                             )
                                             // reverso de la hoja
                                             drawRect(
-                                                color = palette.pageSurface.copy(alpha = 0.92f),
+                                                color = palette.pageSurface.copy(alpha = 0.35f),
                                                 topLeft = androidx.compose.ui.geometry.Offset(if (dragFracDraw < 0f) foldX else 0f, 0f),
                                                 size = androidx.compose.ui.geometry.Size(if (dragFracDraw < 0f) size.width - foldX else foldX, size.height)
                                             )
