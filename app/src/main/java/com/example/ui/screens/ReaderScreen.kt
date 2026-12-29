@@ -341,11 +341,11 @@ fun ReaderScreen(
 
         val charsPerPage = remember(maxWidth, maxHeight, isTwoColumn, localStyle.fontSizeSp, localStyle.lineHeightMultiplier, localStyle.horizontalMarginDp) {
             val colWidthDp = (if (isTwoColumn) maxWidth / 2f else maxWidth) - (localStyle.horizontalMarginDp * 2).dp
-            val charsPerLine = ((colWidthDp.value / (localStyle.fontSizeSp * 0.50f)).toInt()).coerceIn(22, 85)
-            val usableHeightDp = (maxHeight.value - 118f).coerceAtLeast(220f)
+            val charsPerLine = ((colWidthDp.value / (localStyle.fontSizeSp * 0.46f)).toInt()).coerceIn(22, 85)
+            val usableHeightDp = (maxHeight.value - 64f).coerceAtLeast(220f)
             val lineHeightDp = localStyle.fontSizeSp * localStyle.lineHeightMultiplier
             val linesPerPage = (usableHeightDp / lineHeightDp).toInt().coerceIn(8, 52)
-            (charsPerLine * linesPerPage * 0.88f).toInt().coerceIn(260, 3100)
+            (charsPerLine * linesPerPage * 1.02f).toInt().coerceIn(260, 3100)
         }
 
         val allPages = remember(chapters, charsPerPage) {
@@ -526,7 +526,7 @@ fun ReaderScreen(
                                 border = null,
                                 shadowElevation = 0.dp,
                                 modifier = Modifier
-                                    .fillMaxWidth()
+                                    .fillMaxSize()
                                     .graphicsLayer {
                                         val dragFrac = (dragOffsetPx / 900f).coerceIn(-1f, 1f)
                                         rotationY = tiltAngle + dragFrac * 42f
