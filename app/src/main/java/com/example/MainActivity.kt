@@ -343,7 +343,7 @@ private fun AureaRootApp(
                 if (!useNavRail && !showOpdsScreen && !showStatsScreen) {
                     Column {
                         val activeAudio = audioState.activeBook
-                        if (activeAudio != null && activeTab != MainTab.AUDIO) {
+                        if (activeAudio != null && audioState.isPlaying && activeTab != MainTab.AUDIO) {
                             MiniAudioPlayerBar(
                                 book = activeAudio,
                                 isPlaying = audioState.isPlaying,
