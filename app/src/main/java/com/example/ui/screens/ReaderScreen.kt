@@ -453,8 +453,8 @@ fun ReaderScreen(
                             dragOffsetPx = totalDrag
                         },
                         onDragEnd = {
-                            if (totalDrag < -90f) navigateBy(1)
-                            else if (totalDrag > 90f) navigateBy(-1)
+                            if (totalDrag < -40f) navigateBy(1)
+                            else if (totalDrag > 40f) navigateBy(-1)
                             dragOffsetPx = 0f
                         },
                         onDragCancel = { dragOffsetPx = 0f }
