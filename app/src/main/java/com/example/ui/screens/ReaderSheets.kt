@@ -345,7 +345,7 @@ fun TypographySheet(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        listOf(14f to "Pequeña", 17f to "Normal", 20f to "Grande", 24f to "Muy grande", 28f to "Enorme").forEach { (size, label) ->
+                        listOf(12f to "12", 16f to "16", 20f to "20", 22f to "22", 24f to "24", 26f to "26", 28f to "28", 30f to "30", 34f to "34", 38f to "38", 44f to "44").forEach { (size, label) ->
                             FilterChip(
                                 selected = prefs.fontSizeSp.toInt() == size.toInt(),
                                 onClick = { onUpdateFontSize(size) },
@@ -359,7 +359,7 @@ fun TypographySheet(
                         label = "Tamaño de letra",
                         valueText = "${prefs.fontSizeSp.toInt()} pt",
                         value = prefs.fontSizeSp,
-                        range = 13f..30f,
+                        range = 12f..44f,
                         onValueChange = onUpdateFontSize
                     )
                 }
