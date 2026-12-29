@@ -283,15 +283,6 @@ fun TypographySheet(
                 }
             }
 
-            item {
-                Surface(shape = RoundedCornerShape(4.dp), color = skin.paperPanel, border = BorderStroke(0.75.dp, skin.border)) {
-                    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Funciones estilo KOReader", style = MaterialTheme.typography.labelLarge, color = skin.accent)
-                        Text("Barra de estado como tinta: hora, batería, página y porcentaje. Perfiles de lectura, gestos por zonas, exportar subrayados, estadísticas, colecciones, OPDS/WebDAV, temporizador de lectura, notas al pie emergentes y limpieza de fondo en PDF.", style = MaterialTheme.typography.bodyMedium, color = skin.mutedInk)
-                    }
-                }
-            }
-
             // Warm Night Eye Protection Filter
             item {
                 LabeledGoldSlider(
