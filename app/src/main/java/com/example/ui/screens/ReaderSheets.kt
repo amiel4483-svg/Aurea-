@@ -373,6 +373,22 @@ fun TypographySheet(
                     )
                 }
                 item {
+                    Text("Espaciado entre palabras", color = skin.ink, fontSize = 14.sp)
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(1.25f to "pequeño", 1.5f to "mediano", 1.85f to "grande").forEach { (v, label) ->
+                            FilterChip(selected = kotlin.math.abs(prefs.lineHeightMultiplier - v) < 0.08f, onClick = { onUpdateLineHeight(v) }, label = { Text(label) })
+                        }
+                    }
+                }
+                item {
+                    Text("Expansión palabras", color = skin.ink, fontSize = 14.sp)
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(true to "ninguna", false to "alguna").forEach { (just, label) ->
+                            FilterChip(selected = prefs.justified == just, onClick = { onUpdateJustified(just) }, label = { Text(label) })
+                        }
+                    }
+                }
+                item {
                     LabeledGoldSlider(
                         label = "Márgenes laterales",
                         valueText = "${prefs.horizontalMarginDp.toInt()} dp",
